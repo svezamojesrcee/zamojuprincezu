@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mali svijet za moju Lejlu ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff6f8;
+    color: #754957;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+/* ZASLON ZA ŠIFRU */
+
+#lockScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffe4ec, #fff7f0, #fce0ed);
+}
+
+.lock-box {
+    background: rgba(255,255,255,.8);
+    border: 1px solid #f5cbd9;
+    border-radius: 25px;
+    padding: 45px 30px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 15px 50px #dba6b633;
+}
+
+.lock-flower {
+    font-size: 65px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.lock-box h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: #b75e7c;
+    margin: 15px 0;
+}
+
+.lock-box p {
+    font-size: 13px;
+    color: #a87989;
+    line-height: 1.8;
+}
+
+.lock-box input {
+    width: 100%;
+    margin: 25px 0 12px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #e8b9cb;
+    border-radius: 12px;
+    background: #fff9fb;
+    color: #a94e70;
+    font-size: 18px;
+    letter-spacing: 5px;
+    outline: none;
+}
+
+.main-btn {
+    background: #d87999;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    background: #bb587b;
+    transform: scale(1.04);
+}
+
+#error {
+    color: #d14f6f;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+/* GLAVNA STRANICA */
+
+#website {
+    display: none;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffe5ed, #fff6f1, #fceaf0);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: #bd7790;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    color: #b85f7d;
+    font-size: clamp(40px, 8vw, 75px);
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    font-style: italic;
+    color: #d98da7;
+}
+
+.hero-content > p {
+    margin: 25px auto;
+    max-width: 430px;
+    line-height: 2;
+    color: #98717e;
+    font-size: 14px;
+}
+
+.hero-flower {
+    font-size: 55px;
+    margin: 20px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.hero-btn {
+    background: #d87999;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    margin-top: 15px;
+    font-size: 13px;
+    box-shadow: 0 8px 20px #d8799940;
+}
+
+.hero-btn:hover {
+    transform: translateY(-4px);
+}
+
+/* POKRETNO CVIJEĆE */
+
+.floating {
+    position: absolute;
+    font-size: 30px;
+    opacity: .7;
+    animation: float 4s infinite ease-in-out;
+    pointer-events: none;
+}
+
+.f1 { top: 12%; left: 10%; }
+.f2 { top: 20%; right: 12%; animation-delay: 1s; }
+.f3 { bottom: 15%; left: 15%; animation-delay: 2s; }
+.f4 { bottom: 12%; right: 10%; animation-delay: .5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+/* CJELINE STRANICE */
+
+section.content-section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 43px);
+    color: #b85f7d;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #a47b88;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 500px;
+    margin: 0 auto 35px;
+}
+
+/* BESKONAČNA LJUBAV */
+
+.love-section {
+    background: #fff;
+}
+
+.love-card {
+    max-width: 550px;
+    margin: auto;
+    background: linear-gradient(135deg, #fff0f5, #fff8f2);
+    padding: 45px 25px;
+    border-radius: 25px;
+    border: 1px solid #f5d4df;
+    box-shadow: 0 12px 35px #dcaabb20;
+}
+
+.love-heart {
+    font-size: 65px;
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.love-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    color: #c35f83;
+    margin: 15px 0;
+}
+
+.love-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #a95474;
+    font-size: 23px;
+}
+
+.love-card p {
+    color: #a47b88;
+    font-size: 13px;
+    line-height: 2;
+    margin: 15px 0 25px;
+}
+
+.love-button {
+    background: #d87999;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+}
+
+/* VRT */
+
+.garden-section {
+    background: linear-gradient(#fff7f7, #fceaf0);
+}
+
+.garden {
+    max-width: 750px;
+    margin: auto;
+    min-height: 300px;
+    border-radius: 25px;
+    background: linear-gradient(180deg, #e7f4ed, #b9ddc4);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 40px 20px;
+}
+
+.flower {
+    font-size: 48px;
+    cursor: pointer;
+    transition: .3s;
+    animation: flowerSway 3s infinite ease-in-out;
+}
+
+.flower:hover {
+    transform: scale(1.35) rotate(15deg);
+}
+
+.flower:nth-child(even) {
+    animation-delay: 1s;
+}
+
+@keyframes flowerSway {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+}
+
+.garden-note {
+    color: #477d5b;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* USPOMENE */
+
+.memory-section {
+    background: #fff;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.memory-card {
+    min-height: 190px;
+    background: #fff3f6;
+    border: 1px dashed #e6b5c7;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    gap: 12px;
+    color: #b66d87;
+}
+
+.memory-card span {
+    font-size: 38px;
+}
+
+.memory-card p {
+    font-size: 12px;
+}
+
+/* PISMO */
+
+.letter-section {
+    background: linear-gradient(135deg, #fce6ed, #fff4f0);
+}
+
+.letter {
+    max-width: 580px;
+    margin: auto;
+    background: #fffdfa;
+    padding: 40px 30px;
+    border-radius: 5px;
+    box-shadow: 0 12px 35px #a8798925;
+    text-align: left;
+    position: relative;
+}
+
+.letter h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #bd6482;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    line-height: 2;
+    color: #8e6874;
+    margin-bottom: 15px;
+}
+
+.letter .signature {
+    text-align: right;
+    color: #c35f83;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+/* PODNOŽJE */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #f8e1e9;
+    color: #b77c90;
+    font-size: 12px;
+}
+
+/* PRILAGODBA ZASLONA */
+
+@media(max-width: 600px) {
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lock-box {
+        padding: 35px 20px;
+    }
+
+    section.content-section {
+        padding: 65px 18px;
+    }
+
+    .letter {
+        padding: 30px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ZASLON ZA ŠIFRU -->
+
+<div id="lockScreen">
+    <div class="lock-box">
+
+        <div class="lock-flower">🌷</div>
+
+        <h1>Mali svijet za tebe, Lejla...</h1>
+
+        <p>
+            Napravio sam nešto posebno za tebe, ljubavi moja.
+            Ali prvo trebaš upisati našu posebnu šifru. ❤️
+        </p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="DDMMGGGG"
+            maxlength="8"
+        >
+
+        <button class="main-btn" onclick="unlock()">
+            OTVORI ♡
+        </button>
+
+        <p id="error"></p>
+
+    </div>
+</div>
+
+
+<!-- GLAVNA STRANICA -->
+
+<div id="website">
+
+    <!-- UVODNI DIO -->
+
+    <div class="hero">
+
+        <div class="floating f1">🌸</div>
+        <div class="floating f2">🦋</div>
+        <div class="floating f3">🌷</div>
+        <div class="floating f4">🌼</div>
+
+        <div class="hero-content">
+
+            <div class="hero-flower">🌸</div>
+
+            <p class="eyebrow">MALI SVIJET STVOREN ZA MOJU LEJLU</p>
+
+            <h1>
+                Za moju<br>
+                <span>najdražu ljubaw.</span>
+            </h1>
+
+            <p>
+                Ljubavi moja, kad bih ti mogao pokloniti samo jednu stvar,
+                volio bih da se možeš vidjeti
+                mojim očima. Tada bi znala
+                koliko si mi posebna i koliko te volim.
+            </p>
+
+            <button class="hero-btn"
+                onclick="document.getElementById('love').scrollIntoView({behavior:'smooth'})">
+                POGLEDAJ KOLIKO TE VOLIM ♡
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- BESKONAČNA LJUBAV -->
+
+    <section class="content-section love-section" id="love">
+
+        <h2 class="section-title">Lejla, koliko te volim?</h2>
+
+        <p class="section-description">
+            Pokušao sam pronaći dovoljno velik broj...
+            ali čini se da nijedan broj nije dovoljno velik.
+        </p>
+
+        <div class="love-card">
+
+            <div class="love-heart">❤️</div>
+
+            <h3>Moja ljubav prema tebi, ljubavi</h3>
+
+            <div class="love-number" id="loveNumber">∞</div>
+
+            <p id="loveMessage">
+                Beskonačno, Lejla. I svakim danom sve više, ljubavi moja.
+            </p>
+
+            <button class="love-button" onclick="increaseLove()">
+                KOLIKO? ♡
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- VRT S CVIJEĆEM -->
+
+    <section class="content-section garden-section">
+
+        <h2 class="section-title">Vrt za moju Lejlu</h2>
+
+        <p class="section-description">
+            Ljubavi, kad bih mogao, cijeli bih svijet
+            ispunio cvijećem samo da te vidim nasmijanu.
+        </p>
+
+        <div class="garden">
+
+            <div class="flower" onclick="flowerClick(this)">🌷</div>
+            <div class="flower" onclick="flowerClick(this)">🌸</div>
+            <div class="flower" onclick="flowerClick(this)">🌼</div>
+            <div class="flower" onclick="flowerClick(this)">🌻</div>
+            <div class="flower" onclick="flowerClick(this)">🌺</div>
+            <div class="flower" onclick="flowerClick(this)">🌹</div>
+            <div class="flower" onclick="flowerClick(this)">🌷</div>
+            <div class="flower" onclick="flowerClick(this)">🌸</div>
+
+        </div>
+
+        <p class="garden-note" id="gardenMessage">
+            Klikni na cvijet. Svaki ti nosi jednu lijepu poruku. ♡
+        </p>
+
+    </section>
+
+
+   
+
+    <!-- LJUBAVNO PISMO -->
+
+    <section class="content-section letter-section">
+
+        <h2 class="section-title">Pismo za moju Lejlu</h2>
+
+        <p class="section-description">
+            Nešto što želim da uvijek zapamtiš, ljubavi mila.
+        </p>
+
+        <div class="letter">
+
+            <h3>Moja najdraža Lejla,</h3>
+
+            <p>
+                Lejla, ljubavi moja, mislim da ni ne znaš koliko sreće
+                unosiš u moj život. Volim te više nego što ti ponekad znam pokazati.
+            </p>
+
+            <p>
+                Zbog tebe i obični dani postaju posebni, ljubavi.
+                Tvoj osmijeh mi popravi dan, a tvoj zagrljaj
+                učini da sve bude na svom mjestu. Te trenutke želim čuvati zauvijek.
+            </p>
+
+            <p>
+                Znam da neću uvijek biti savršen, Lejla,
+                ali obećavam da ću se uvijek truditi,
+                čuvati tvoje srce, izmamiti ti osmijeh i podsjećati te
+                koliko si mi važna i koliko te volim.
+            </p>
+
+            
+            
+
+            <p>
+                Hvala ti što si baš ti, Lejla. Volim te, ljubavi moja, beskonačno.
+            </p>
+
+            <p class="signature">
+                Zauvijek tvoj, ljubavi. ❤️
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        Napravljeno s ljubavlju, samo za moju Lejlu Sahman. 🌷
+        <br><br>
+        06.08.2026. — Početak naše priče.
+    </footer>
+
+</div>
+
+
+<script>
+
+// ŠIFRA
+
+const PASSWORD = "06082026";
+
+function unlock() {
+
+    const entered =
+        document.getElementById("password").value;
+
+    if (entered === PASSWORD) {
+
+        document.getElementById("error").textContent =
+            "Točna šifra! Dobro došla. ❤️";
+
+        setTimeout(() => {
+
+            document.getElementById("lockScreen").style.display = "none";
+
+            document.getElementById("website").style.display = "block";
+
+            window.scrollTo(0, 0);
+
+        }, 1200);
+
+    } else {
+
+        document.getElementById("error").textContent =
+            "Hmm... šifra nije točna. Pokušaj ponovno! 🌸";
+
+    }
+}
+
+
+// TIPKA ENTER
+
+document.getElementById("password").addEventListener("keydown", function(e) {
+
+    if (e.key === "Enter") {
+        unlock();
+    }
+
+});
+
+
+// PORUKE O LJUBAVI
+
+let loveClicks = 0;
+
+function increaseLove() {
+
+    loveClicks++;
+
+    const loveNumber = document.getElementById("loveNumber");
+    const loveMessage = document.getElementById("loveMessage");
+
+    if (loveClicks === 1) {
+        loveNumber.textContent = "1x";
+        loveMessage.textContent = "Volim te, Lejla. ❤️";
+    } else if (loveClicks === 2) {
+        loveNumber.textContent = "2x";
+        loveMessage.textContent = "Volim te duplo više, ljubavi. 💗";
+    } else if (loveClicks === 3) {
+        loveNumber.textContent = "3x";
+        loveMessage.textContent = "Tri puta? Ma ni to nije dovoljno, Lejla. 🌷";
+    } else {
+        loveNumber.textContent = "∞";
+        loveMessage.textContent = "Beskonačno, ljubavi moja. Volim te bez kraja. ♾️";
+    }
+
+}
+
+
+// PORUKE CVIJEĆA
+
+const flowerMessages = [
+    "Ti si moj najdraži cvijet, Lejla. 🌷",
+    "Ljubavi, ti moj svijet činiš ljepšim. 🌸",
+    "Kad bih mogao, poklonio bih ti milijun cvjetova. 🌼",
+    "Svaki cvijet podsjeća me na tvoj osmijeh. 🌻",
+    "Zaslužuješ svu sreću ovoga svijeta. 🌹",
+    "Sretan sam što te imam, Lejla moja. Volim te! ❤️"
+];
+
+let flowerIndex = 0;
+
+function flowerClick(element) {
+
+    element.style.transform = "scale(1.5)";
+
+    document.getElementById("gardenMessage").textContent =
+        flowerMessages[flowerIndex % flowerMessages.length];
+
+    flowerIndex++;
+
+    setTimeout(() => {
+        element.style.transform = "";
+    }, 400);
+
+}
+
+</script>
+
+</body>
+</html>
